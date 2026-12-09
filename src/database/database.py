@@ -48,9 +48,7 @@ def criar_tabelas():
     conexao.close()
 
 
-# =========================
-# RECEITAS
-# =========================
+# Receitas
 
 def salvar_receita(descricao, valor, data, categoria):
     conexao = conectar()
@@ -133,9 +131,7 @@ def editar_receita(id_receita, descricao, valor, data, categoria):
     conexao.close()
 
 
-# =========================
-# DESPESAS
-# =========================
+# Despesas
 
 def salvar_despesa(descricao, valor, data, categoria):
     conexao = conectar()
@@ -234,9 +230,7 @@ def editar_despesa(id_despesa, descricao, valor, data, categoria):
     conexao.close()
 
 
-# =========================
-# METAS
-# =========================
+# Metas
 
 def salvar_meta(nome, valor_objetivo, valor_atual):
     conexao = conectar()

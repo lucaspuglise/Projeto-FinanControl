@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <title>FinanControl</title>
+  <style>
+    body { font-family: sans-serif; background: #f5f6f8; color: #202124; max-width: 700px; margin: 40px auto; }
+    .cartao { background: white; border: 1px solid #e8e9ec; border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+    .barra { background: #e8e9ec; border-radius: 6px; height: 12px; }
+    .barra div { background: #2e7d32; border-radius: 6px; height: 12px; max-width: 100%; }
+  </style>
+</head>
+<body>
+  <h1>FinanControl</h1>
+  <p><a href="/admin/">Gerenciar dados (cadastrar, editar, excluir)</a></p>
+
+  <div class="cartao">
+    <p>Receitas: R$ {{ total_receitas|floatformat:2 }}</p>
+    <p>Despesas: R$ {{ total_despesas|floatformat:2 }}</p>
+    <p><strong>Saldo: R$ {{ saldo|floatformat:2 }}</strong></p>
+  </div>
+
+  <h2>Metas</h2>
+  {% for meta in metas %}
+    <div class="cartao">
+      <p><strong>{{ meta.nome }}</strong>: R$ {{ meta.valor_atual|floatformat:2 }} de R$ {{ meta.valor_objetivo|floatformat:2 }}
+        ({{ meta.percentual|floatformat:0 }}%)</p>
+      <div class="barra"><div style="width: {{ meta.percentual|floatformat:0 }}%"></div></div>
+    </div>
+  {% empty %}
+    <p>Nenhuma meta cadastrada.</p>
+  {% endfor %}
+</body>
+</html>

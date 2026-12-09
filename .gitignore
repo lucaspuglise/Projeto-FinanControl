@@ -11,3 +11,6 @@ env/
 
 # Configuração do VS Code
 .vscode/
+
+# Material do grupo (fora do repositório avaliado)
+planejamento/

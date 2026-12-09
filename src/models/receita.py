@@ -1,6 +1,5 @@
-class Receita:
-    def __init__(self, descricao, valor, data, categoria):
-        self.descricao = descricao
-        self.valor = valor
-        self.data = data
-        self.categoria = categoria
+from models.movimentacao import Movimentacao
+
+
+class Receita(Movimentacao):
+    """Dinheiro que entra (salário, venda...). Herda os campos de Movimentacao."""

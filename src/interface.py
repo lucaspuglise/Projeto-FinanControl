@@ -1,3 +1,6 @@
+import os
+import subprocess
+import sys
 import tkinter as tk
 from tkinter import ttk, messagebox
 from datetime import datetime
@@ -24,9 +27,7 @@ from database.database import (
 )
 
 
-# ==========================================================
-# CONFIGURAÇÕES
-# ==========================================================
+# Configurações
 
 CATEGORIAS_PADRAO = [
     "Alimentação",
@@ -52,9 +53,7 @@ COR_INPUT = "#f8f8f9"
 criar_tabelas()
 
 
-# ==========================================================
-# FUNÇÕES AUXILIARES
-# ==========================================================
+# Funções auxiliares
 
 def obter_categorias():
     categorias = set(CATEGORIAS_PADRAO)
@@ -89,9 +88,7 @@ def formatar_moeda(valor):
     )
 
 
-# ==========================================================
-# JANELA PRINCIPAL
-# ==========================================================
+# Janela principal
 
 root = tk.Tk()
 
@@ -101,9 +98,7 @@ root.minsize(1100, 700)
 root.configure(bg=COR_FUNDO)
 
 
-# ==========================================================
-# ESTILO
-# ==========================================================
+# Estilo
 
 style = ttk.Style()
 style.theme_use("clam")
@@ -143,9 +138,7 @@ style.configure(
 )
 
 
-# ==========================================================
-# FUNÇÕES VISUAIS
-# ==========================================================
+# Funções visuais
 
 def criar_botao(parent, texto, comando, destaque=False):
 
@@ -263,9 +256,7 @@ def criar_titulo_janela(janela, titulo, subtitulo=None):
         )
 
 
-# ==========================================================
-# CABEÇALHO
-# ==========================================================
+# Cabeçalho
 
 header = tk.Frame(
     root,
@@ -308,9 +299,7 @@ tk.Label(
 )
 
 
-# ==========================================================
-# ÁREA PRINCIPAL
-# ==========================================================
+# Área principal
 
 container = tk.Frame(
     root,
@@ -382,9 +371,7 @@ scrollbar.pack(
 )
 
 
-# ==========================================================
-# TÍTULO
-# ==========================================================
+# Título
 
 tk.Label(
     conteudo,
@@ -411,9 +398,7 @@ tk.Label(
 )
 
 
-# ==========================================================
-# AÇÕES
-# ==========================================================
+# Ações
 
 acoes = tk.Frame(
     conteudo,
@@ -427,9 +412,7 @@ acoes.pack(
 )
 
 
-# ==========================================================
-# CARDS FINANCEIROS
-# ==========================================================
+# Cards financeiros
 
 cards = tk.Frame(
     conteudo,
@@ -528,9 +511,7 @@ card_metas.pack(
 )
 
 
-# ==========================================================
-# GRÁFICO
-# ==========================================================
+# Gráfico
 
 graficos = tk.Frame(
     conteudo,
@@ -576,9 +557,7 @@ grafico_categoria_card.pack(
 )
 
 
-# ==========================================================
-# ATUALIZAR GRÁFICO
-# ==========================================================
+# Atualizar gráfico
 
 def remover_graficos(frame):
 
@@ -660,9 +639,7 @@ def atualizar_graficos():
     )
 
 
-# ==========================================================
-# DASHBOARD
-# ==========================================================
+# Dashboard
 
 def atualizar_dashboard():
 
@@ -704,9 +681,7 @@ def atualizar_dashboard():
     atualizar_graficos()
 
 
-# ==========================================================
-# FORMULÁRIO DE RECEITA
-# ==========================================================
+# Formulário de receita
 
 def abrir_formulario_receita(receita_id=None):
 
@@ -934,9 +909,7 @@ def abrir_formulario_receita(receita_id=None):
     )
 
 
-# ==========================================================
-# FORMULÁRIO DE DESPESA
-# ==========================================================
+# Formulário de despesa
 
 def abrir_formulario_despesa(despesa_id=None):
 
@@ -1164,9 +1137,7 @@ def abrir_formulario_despesa(despesa_id=None):
     )
 
 
-# ==========================================================
-# FORMULÁRIO DE META
-# ==========================================================
+# Formulário de meta
 
 def abrir_formulario_meta(meta_id=None):
 
@@ -1370,9 +1341,7 @@ def abrir_formulario_meta(meta_id=None):
     )
 
 
-# ==========================================================
-# MOVIMENTAÇÕES
-# ==========================================================
+# Movimentações
 
 def abrir_movimentacoes():
 
@@ -1573,9 +1542,7 @@ def abrir_movimentacoes():
     carregar()
 
 
-# ==========================================================
-# FILTRO DE DESPESAS
-# ==========================================================
+# Filtro de despesas
 
 def abrir_filtro():
 
@@ -1728,9 +1695,7 @@ def abrir_filtro():
     )
 
 
-# ==========================================================
-# METAS
-# ==========================================================
+# Metas
 
 def abrir_metas():
 
@@ -1921,9 +1886,18 @@ def abrir_metas():
     carregar()
 
 
-# ==========================================================
-# BOTÕES DO DASHBOARD
-# ==========================================================
+# Metas animadas (Pygame)
+
+def abrir_metas_pygame():
+    pasta = os.path.dirname(os.path.abspath(__file__))
+    arquivo = os.path.join(pasta, "metas_pygame.py")
+
+    # O Pygame abre em outro programa, porque o Tkinter e o Pygame
+    # têm, cada um, o seu próprio loop. Assim um não trava o outro.
+    subprocess.Popen([sys.executable, arquivo])
+
+
+# Botões do dashboard
 
 criar_botao(
     acoes,
@@ -1982,6 +1956,15 @@ criar_botao(
 
 criar_botao(
     acoes,
+    "Metas animadas",
+    abrir_metas_pygame
+).pack(
+    side="left",
+    padx=8
+)
+
+criar_botao(
+    acoes,
     "Atualizar",
     atualizar_dashboard
 ).pack(
@@ -1990,9 +1973,7 @@ criar_botao(
 )
 
 
-# ==========================================================
-# INICIALIZAÇÃO
-# ==========================================================
+# Inicialização
 
 atualizar_dashboard()
 

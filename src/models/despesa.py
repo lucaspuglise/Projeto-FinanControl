@@ -1,6 +1,5 @@
-class Despesa:
-    def __init__(self, descricao, valor, data, categoria):
-        self.descricao = descricao
-        self.valor = valor
-        self.data = data
-        self.categoria = categoria
+from models.movimentacao import Movimentacao
+
+
+class Despesa(Movimentacao):
+    """Dinheiro que sai (aluguel, mercado...). Herda os campos de Movimentacao."""

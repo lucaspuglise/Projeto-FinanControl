@@ -218,17 +218,8 @@ def mostrar_metas():
         return
 
     for meta in metas:
-        falta = meta.valor_objetivo - meta.valor_atual
-
-        if meta.valor_objetivo > 0:
-            percentual = (
-                meta.valor_atual / meta.valor_objetivo
-            ) * 100
-        else:
-            percentual = 0
-
-        if falta < 0:
-            falta = 0
+        falta = meta.valor_faltante()
+        percentual = meta.percentual()
 
         print("\n------------------------------")
         print(f"Meta: {meta.nome}")
